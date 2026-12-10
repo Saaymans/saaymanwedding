@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Honeymoon Fund · Wittebroodfonds</title>
+<meta name="robots" content="noindex"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=Great+Vibes&amp;family=Jost:wght@200;300;400&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --emerald:#3E4F3C;
+    --emerald-deep:#2A3428;
+    --emerald-soft:#797E5B;
+    --sage:#A5A67F;
+    --ivory:#F5F3EA;
+    --ivory-deep:#EBE8DA;
+    --champagne:#c3b088;
+    --champagne-soft:#d8caa8;
+    --ink:#232B1F;
+    --font-display:'Cormorant Garamond',serif;
+    --font-names:'Great Vibes',cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Jost',sans-serif;font-weight:300;color:var(--ink);
+    background:var(--ivory);
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:2.5rem 1rem;
+  }
+  .card{
+    width:100%;max-width:520px;text-align:center;
+    background:#FBFAF4;border:1px solid var(--ivory-deep);
+    border-radius:4px;padding:3.2rem 2rem 2.8rem;
+    box-shadow:0 24px 50px -24px rgba(35,43,31,.25);
+  }
+  .script{font-family:var(--font-names);font-size:3rem;color:var(--emerald);line-height:1.1}
+  .sub{
+    font-family:var(--font-display);font-style:italic;font-size:1.05rem;
+    color:var(--emerald-soft);margin-top:.4rem;
+  }
+  .lead{
+    font-family:var(--font-display);font-size:1.02rem;line-height:1.7;
+    margin:1.6rem auto 0;max-width:40ch;
+  }
+  .lead em{display:block;font-size:.92rem;color:var(--emerald-soft);margin-top:.5rem}
+  .rule{width:46px;height:1px;background:var(--champagne);margin:1.8rem auto}
+  .details{
+    display:inline-block;text-align:left;margin:0 auto;
+  }
+  .row{
+    display:flex;justify-content:space-between;gap:2rem;
+    padding:.55rem 0;border-bottom:1px solid var(--ivory-deep);
+    font-size:.86rem;letter-spacing:.04em;
+  }
+  .row:last-child{border-bottom:none}
+  .row .k{
+    text-transform:uppercase;letter-spacing:.22em;font-size:.64rem;
+    color:var(--emerald-soft);padding-top:.25rem;white-space:nowrap;
+  }
+  .row .v{font-weight:400;color:var(--ink);text-align:right}
+  .copy{
+    display:inline-block;margin-top:1.6rem;
+    padding:.7rem 1.8rem;border-radius:100px;
+    background:transparent;color:var(--emerald);
+    border:1px solid var(--sage);cursor:pointer;
+    font-family:'Jost',sans-serif;font-weight:300;
+    font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+    transition:background .3s ease;
+  }
+  .copy:hover{background:rgba(62,79,60,.05)}
+  .thanks{
+    font-family:var(--font-names);font-size:1.7rem;color:var(--emerald);
+    margin-top:1.9rem;
+  }
+  .back{
+    display:inline-block;margin-top:1.4rem;
+    font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--emerald-soft);text-decoration:none;
+  }
+  .back:hover{color:var(--emerald)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="script">Honeymoon Fund</div>
+  <div class="sub">Wittebroodfonds</div>
+  <p class="lead">
+    If you would prefer to contribute towards our honeymoon, you are welcome to use the details below.
+    <em>As jy eerder tot ons wittebrood wil bydra, is jy welkom om die besonderhede hieronder te gebruik.</em>
+  </p>
+  <div class="rule"></div>
+  <div class="details">
+    <div class="row"><span class="k">Bank</span><span class="v">Discovery Bank</span></div>
+    <div class="row"><span class="k">Account name</span><span class="v">Gabrielle Candice Kater-Saayman</span></div>
+    <div class="row"><span class="k">Account type</span><span class="v">Current Account</span></div>
+    <div class="row"><span class="k">Account number</span><span class="v" id="acc">19147488080</span></div>
+    <div class="row"><span class="k">Branch code</span><span class="v">679000</span></div>
+    <div class="row"><span class="k">BIC / SWIFT</span><span class="v">DISCZAJJXXX</span></div>
+    <div class="row"><span class="k">Reference</span><span class="v">Your name / Jou naam</span></div>
+  </div>
+  <br/>
+  <button class="copy" id="copy-btn" type="button">Copy account number</button>
+  <div class="thanks">Thank you · Dankie</div>
+  <a class="back" href="index.html" id="back-link">&#8592; Back to invitation · Terug na uitnodiging</a>
+</div>
+<script>
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var btn = this;
+    var num = document.getElementById('acc').textContent.replace(/\s+/g,'');
+    function done(){
+      btn.textContent = 'Copied ✓';
+      setTimeout(function(){ btn.textContent = 'Copy account number'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = num; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('back-link').addEventListener('click', function(e){
+    if (document.referrer && document.referrer.indexOf(location.host) !== -1) {
+      e.preventDefault();
+      history.back();
+    }
+  });
+</script>
+</body>
+</html>
