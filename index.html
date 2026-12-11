@@ -335,6 +335,12 @@
   }
   .choice-row input:focus-visible + label.choice{outline:2px solid var(--champagne-soft);outline-offset:2px}
   .rsvp-note{font-size:.75rem;color:#B4B69A;margin-top:1rem;text-align:center}
+  #rsvp .btn{
+    display:block;margin:2.2rem auto 0;
+    background:var(--ivory);color:var(--emerald);
+    border-radius:100px;
+  }
+  #rsvp .btn:hover{background:var(--champagne-soft);color:var(--emerald-deep)}
 
   /* footer */
   footer{
@@ -484,15 +490,13 @@ Somewhere between mountain trails and Sunday adventures, we found the person we 
 <div class="detail-card">
 <h3>Dress code</h3>
 <p style="font-size:1.05rem;letter-spacing:.08em"><u>Formal</u></p>
-<p style="margin-top:.5rem">Men - Suits<br/>Ladies - Long dresses</p>
+<p style="margin-top:.5rem">Men - Suits<br/>Ladies - Long dresses<br/><span style="font-size:.85em;letter-spacing:.12em;color:var(--emerald-soft)">(no black, please)</span></p>
 <p style="margin-top:.8rem">May evenings in Robertson can be crisp, so bring something warm for when the sun goes down.</p>
 </div>
 <div class="detail-card">
 <h3>Stay over</h3>
 <p>Make a weekend of it. A few favourites nearby:</p>
 <ul class="stay-links">
-<li><a href="https://www.cellarrobertson.co.za" rel="noopener" target="_blank">The Cellar</a></li>
-<li><a href="https://www.hyggehouserobertson.co.za" rel="noopener" target="_blank">Hygge House</a></li>
 <li><a href="https://www.croxleyfarm.com" rel="noopener" target="_blank">Croxley Farm</a></li>
 <li><a href="https://www.blackhouserobertson.co.za" rel="noopener" target="_blank">Black House</a></li>
 <li><a href="https://www.thegrandhotel.co.za" rel="noopener" target="_blank">The Grand Hotel</a></li>
@@ -548,7 +552,7 @@ Somewhere between mountain trails and Sunday adventures, we found the person we 
 </div>
 <div style="text-align:center">
 <button class="btn" id="send-rsvp" type="button">Send your RSVP</button>
-<p class="rsvp-note">One tap and it’s done — your confirmation appears right here.</p>
+<p class="rsvp-note">One tap and it’s done, your confirmation appears right here.</p>
 </div>
 </div>
 </div>
