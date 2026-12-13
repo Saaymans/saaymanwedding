@@ -642,13 +642,23 @@ Iewers tussen bergpaadjies en Sondag-avonture het ons die mens gevind saam met w
     var lang = curLang();
     var htmlStr = '';
     for (var i = 1; i <= n; i++) {
-      htmlStr += '<div class="field">'
-        + '<label for="meal-' + i + '">'
-        + '<span class="en">Menu choice \u00b7 Guest ' + i + '</span>'
-        + '<span class="af">Ete-keuse \u00b7 Gas ' + i + '</span>'
-        + '</label>'
-        + '<select id="meal-' + i + '" class="meal-select"></select>'
-        + '</div>';
+      htmlStr += '<div class="field">';
+      if (n > 1) {
+        htmlStr += '<label for="gname-' + i + '">'
+          + '<span class="en">Guest ' + i + ' \u00b7 name &amp; menu choice</span>'
+          + '<span class="af">Gas ' + i + ' \u00b7 naam en ete-keuse</span>'
+          + '</label>'
+          + '<input type="text" id="gname-' + i + '" class="guest-name-field" placeholder="'
+          + (lang === 'af' ? 'Naam van gas ' + i : 'Guest ' + i + '\u2019s name') + '"/>'
+          + '<select id="meal-' + i + '" class="meal-select" style="margin-top:.6rem"></select>';
+      } else {
+        htmlStr += '<label for="meal-' + i + '">'
+          + '<span class="en">Menu choice</span>'
+          + '<span class="af">Ete-keuse</span>'
+          + '</label>'
+          + '<select id="meal-' + i + '" class="meal-select"></select>';
+      }
+      htmlStr += '</div>';
     }
     mealWrap.innerHTML = htmlStr;
     fillMealOptions();
@@ -717,6 +727,9 @@ Iewers tussen bergpaadjies en Sondag-avonture het ons die mens gevind saam met w
     document.querySelectorAll('.meal-select').forEach(function(sel){
       flag(sel, accepted && sel.value === '');
     });
+    document.querySelectorAll('.guest-name-field').forEach(function(inp){
+      flag(inp, accepted && !inp.value.trim());
+    });
     var errEl = document.getElementById('rsvp-error');
     if (bad.length) {
       errEl.style.display = 'block';
@@ -730,7 +743,9 @@ Iewers tussen bergpaadjies en Sondag-avonture het ons die mens gevind saam met w
     if (accepted) {
       var parts = [];
       document.querySelectorAll('.meal-select').forEach(function(sel, idx){
-        parts.push(L.meal + (idx + 1) + ': ' + MEALS[lang][parseInt(sel.value, 10) || 0]);
+        var gEl = document.getElementById('gname-' + (idx + 1));
+        var who = gEl ? gEl.value.trim() : name;
+        parts.push(who + ': ' + MEALS[lang][parseInt(sel.value, 10) || 0]);
       });
       meals = parts.join(' · ');
     }
